@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.next/
+dist/
+coverage/
+*.tsbuildinfo
+backend/src/generated/prisma/
+database/backups/*.sql.gz
+database/backups/*.sha256
+!deployment/docker/.env.production.example

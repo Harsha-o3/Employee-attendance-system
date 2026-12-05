@@ -1,0 +1,48 @@
+{
+  "name": "employee-attendance-backend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "npm run db:generate && tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:studio": "prisma studio",
+    "db:seed": "prisma db seed",
+    "db:sync-permissions": "tsx prisma/sync-permissions.ts",
+    "db:import-recruitment": "tsx prisma/import-recruitment.ts",
+    "test": "tsx --test tests/auth.test.ts tests/employees.test.ts tests/attendance.test.ts tests/reports.test.ts tests/payroll.test.ts tests/payroll-reconciliation.test.ts tests/security.test.ts tests/workforce-intelligence.test.ts",
+    "test:phase1": "tsx --test tests/phase1.integration.test.ts",
+    "test:security": "tsx --test tests/security.test.ts"
+  },
+  "dependencies": {
+    "@prisma/adapter-mariadb": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "employee-attendance-device-integration": "1.0.0",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "fflate": "^0.8.3",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mariadb": "^3.5.5",
+    "pdfkit": "^0.21.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.10",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^26.6.11",
+    "@types/pdfkit": "^0.17.7",
+    "prisma": "^7.10.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

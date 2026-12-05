@@ -1,0 +1,37 @@
+{
+  "name": "employee-attendance-system",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"npm:dev:backend\" \"npm:dev:frontend\"",
+    "dev:frontend": "npm run dev --workspace frontend",
+    "dev:backend": "npm run dev --workspace backend",
+    "build": "npm run build --workspace device-integration && npm run build --workspace frontend && npm run build --workspace backend",
+    "test": "npm run test --workspace device-integration && npm run test --workspace backend",
+    "test:security": "npm run test:security --workspace backend",
+    "test:phase1": "npm run test:phase1 --workspace backend",
+    "test:smoke": "node deployment/scripts/smoke-test.mjs",
+    "db:backup": "node deployment/scripts/backup-database.mjs",
+    "db:restore-check": "node deployment/scripts/restore-check.mjs",
+    "db:generate": "npm run db:generate --workspace backend",
+    "db:migrate": "npm run db:migrate --workspace backend",
+    "db:deploy": "npm run db:deploy --workspace backend",
+    "db:seed": "npm run db:seed --workspace backend"
+  },
+  "workspaces": [
+    "frontend",
+    "backend",
+    "device-integration"
+  ],
+  "overrides": {
+    "effect": "3.22.1"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "prisma@7.10.1": true,
+    "@prisma/engines@7.10.1": true
+  }
+}
