@@ -20,6 +20,7 @@ server-enforced permissions, traceable records, and explicit handling of missing
 - [Technology stack](#technology-stack)
 - [Requirements](#requirements)
 - [Local setup on Windows](#local-setup-on-windows)
+- [Local Kubernetes on Docker Desktop](#local-kubernetes-on-docker-desktop)
 - [Environment configuration](#environment-configuration)
 - [Application access and roles](#application-access-and-roles)
 - [Feature details](#feature-details)
@@ -29,6 +30,7 @@ server-enforced permissions, traceable records, and explicit handling of missing
 - [Build and operational commands](#build-and-operational-commands)
 - [Security, privacy, and data handling](#security-privacy-and-data-handling)
 - [Known limitations and integration boundaries](#known-limitations-and-integration-boundaries)
+- [Production deployment](#production-deployment)
 - [Documentation](#documentation)
 
 ## Project at a glance
@@ -43,6 +45,7 @@ server-enforced permissions, traceable records, and explicit handling of missing
 | Device interface | Authenticated punch-ingestion API, mapping, duplicate detection, sync and monitoring |
 | Reporting | Attendance, exit, shift, department and workforce reports; XLSX and PDF exports |
 | Local development | npm workspaces and Docker Compose MySQL |
+| Local Kubernetes | Optional Docker Desktop Kubernetes overlay for MySQL only |
 | Production deployment | Docker Compose, Caddy HTTPS reverse proxy, migrations, backup and restore checks |
 
 ## Implemented features
@@ -173,6 +176,9 @@ by Prisma migrations; do not make manual production schema changes.
 │   └── tests/
 ├── database/
 │   └── backups/                 # Local/production backup destination (protect as sensitive)
+├── bridge/
+│   ├── base/                    # Docker Compose Bridge Kubernetes manifests for MySQL
+│   └── overlays/desktop/        # Docker Desktop storage and LoadBalancer overrides
 ├── deployment/
 │   ├── docker/                  # Production Docker, Compose, Caddy and backup services
 │   └── scripts/                 # Backup, restore-check and smoke-test scripts
@@ -189,19 +195,20 @@ by Prisma migrations; do not make manual production schema changes.
 - **Database:** MySQL 8.4.
 - **Device integration package:** TypeScript; validates punch batches and private IPv4 targets.
 - **Exports:** XLSX generation and PDFKit.
-- **Deployment:** Docker, Docker Compose, Caddy, PowerShell and Node.js operational scripts.
+- **Deployment:** Docker, Docker Compose, Caddy, optional Docker Desktop Kubernetes for local
+  MySQL, PowerShell and Node.js operational scripts.
 
 ## Requirements
 
 - Windows 10/11 with PowerShell, or a supported Linux/macOS development environment.
 - Node.js 20.9 or later and npm 10 or later.
 - Docker Desktop with Docker Compose for the local MySQL service.
+- Docker Desktop Kubernetes and `kubectl` only for the optional local Kubernetes MySQL overlay.
 - Python 3 on `PATH` only if running the recruitment workbook import command.
 
 ## Local setup on Windows
 
-Run these commands from the repository root (`D:\Employee attendance system` in the
-development environment).
+Run these commands from the repository root in PowerShell.
 
 ### 1. Configure local environment files
 
@@ -214,7 +221,10 @@ Copy-Item frontend\.env.example frontend\.env
 Edit `.env` and `backend\.env` locally. Set a MySQL root password, an application database
 password, and an access-token secret. Make the backend `DATABASE_URL` match the database name,
 application user, and password in `.env`. URL-encode special characters in the database URL
-password. Keep these files private and out of source control.
+password. Keep `MYSQL_USER` as a non-root application account (for example, `attendance_app`);
+`MYSQL_ROOT_PASSWORD` configures the MySQL `root` account, while `MYSQL_PASSWORD` belongs to
+the application account. The official MySQL image rejects `MYSQL_USER=root`. Keep these files
+private and out of source control.
 
 ### 2. Install dependencies and start MySQL
 
@@ -223,8 +233,9 @@ npm install
 docker compose up -d mysql
 ```
 
-The local MySQL port is bound to `127.0.0.1:3307` (container port `3306`); the database data is stored in the
-`mysql_data` Docker volume.
+The local MySQL port is bound to `127.0.0.1:3307` (container port `3306`) because the host's
+MySQL service may already use port `3306`. The database data is stored in the `mysql_data`
+Docker volume.
 
 ### 3. Generate the data client, apply migrations, and seed access control
 
@@ -263,6 +274,46 @@ npm run dev:frontend
 - API/database readiness: <http://localhost:4000/api/health/ready>
 
 The development server reads the backend configuration from `backend/.env`.
+
+## Local Kubernetes on Docker Desktop
+
+The `bridge/base` and `bridge/overlays/desktop` Kustomize resources are an optional
+Docker Compose Bridge conversion for **MySQL only**. They do not deploy the frontend or API
+and are intended for local Docker Desktop Kubernetes, not production. The desktop overlay
+uses the `hostpath` storage class and a 100 MiB persistent volume claim; customize storage and
+capacity for your local cluster as needed.
+
+The Kubernetes deployment reads its root and application passwords from a Secret named
+`mysql-credentials`. Do not add password values to the manifests. Create the ignored local
+credentials file `bridge/overlays/desktop/mysql-credentials.env` with these keys and secure
+values:
+
+```text
+MYSQL_ROOT_PASSWORD=<unique-root-password>
+MYSQL_PASSWORD=<unique-application-password>
+```
+
+Enable Kubernetes in Docker Desktop, select its Kubernetes context, then create the namespace,
+Secret, and resources:
+
+```powershell
+docker compose stop mysql
+kubectl config current-context
+kubectl apply -f bridge/base/0-employee-attendance-system-namespace.yaml
+kubectl create secret generic mysql-credentials `
+  --namespace employee-attendance-system `
+  --from-env-file=bridge/overlays/desktop/mysql-credentials.env `
+  --dry-run=client -o yaml | kubectl apply -f -
+kubectl apply -k bridge/overlays/desktop
+kubectl get pods,services,persistentvolumeclaims -n employee-attendance-system
+```
+
+The desktop overlay exposes `mysql-published` as a `LoadBalancer` on port `3307`. The local
+Docker Compose service also publishes port `3307`, so do not run both MySQL deployments at
+the same time. The Kubernetes PVC is separate from the Compose `mysql_data` volume; deleting
+the claim can delete its database data. Back up data before removing or replacing it. Kubernetes
+Secrets are not encrypted merely because their values are base64-encoded; restrict RBAC access
+and configure encryption at rest for any non-disposable cluster.
 
 ## Environment configuration
 

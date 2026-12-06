@@ -1,5 +1,5 @@
 #! mysql-deployment.yaml
-# Generated code, do not edit
+# Docker Compose Bridge output customized to read credentials from a Kubernetes Secret.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -23,7 +23,7 @@ spec:
                 com.docker.compose.service: mysql
                 com.docker.compose.network.default: "true"
         spec:
-            restartPolicy: unless-stopped
+            restartPolicy: Always
             containers:
                 - name: mysql
                   image: mysql:8.4
@@ -32,9 +32,15 @@ spec:
                     - name: MYSQL_DATABASE
                       value: "attendance_db"
                     - name: MYSQL_PASSWORD
-                      value: "harsha@123"
+                      valueFrom:
+                        secretKeyRef:
+                            name: mysql-credentials
+                            key: MYSQL_PASSWORD
                     - name: MYSQL_ROOT_PASSWORD
-                      value: "harsha@123"
+                      valueFrom:
+                        secretKeyRef:
+                            name: mysql-credentials
+                            key: MYSQL_ROOT_PASSWORD
                     - name: MYSQL_USER
                       value: "attendance_app"
                   livenessProbe:
