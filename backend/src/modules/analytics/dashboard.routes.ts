@@ -66,6 +66,7 @@ router.get("/overview", requireAuth, requirePermission("dashboard:read"), async 
         count: _count._all
       })),
       departmentDistribution: departments.map((department) => ({
+        departmentId: department.id,
         department: department.name,
         count: department._count.employees
       })).filter(({ count }) => count > 0)

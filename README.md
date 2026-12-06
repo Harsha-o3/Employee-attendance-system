@@ -223,7 +223,7 @@ npm install
 docker compose up -d mysql
 ```
 
-The local MySQL port is bound to `127.0.0.1:3306`; the database data is stored in the
+The local MySQL port is bound to `127.0.0.1:3307` (container port `3306`); the database data is stored in the
 `mysql_data` Docker volume.
 
 ### 3. Generate the data client, apply migrations, and seed access control

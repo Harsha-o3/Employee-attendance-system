@@ -48,43 +48,43 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="grid min-h-screen bg-[#f1f2ef] lg:grid-cols-[1.05fr_0.95fr]">
-      <section className="relative hidden overflow-hidden bg-[#e8efe8] px-12 py-14 text-[#27342b] lg:flex lg:flex-col lg:justify-between xl:px-20">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(92,144,106,0.18),_transparent_54%)]" />
-        <div className="absolute -bottom-36 -right-32 h-[440px] w-[440px] rounded-full border border-[#cadbcf] opacity-70" />
-        <div className="absolute -bottom-20 -right-16 h-[300px] w-[300px] rounded-full border border-[#cadbcf] opacity-60" />
+    <main className="app-login-background grid min-h-screen lg:grid-cols-[1.05fr_0.95fr]">
+      <section className="relative hidden overflow-hidden bg-gradient-to-br from-brand-deep via-brand-primary to-brand-accent-deep px-12 py-14 text-white lg:flex lg:flex-col lg:justify-between xl:px-20">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(255,255,255,0.12),_transparent_54%)]" />
+        <div className="absolute -bottom-36 -right-32 h-[440px] w-[440px] rounded-full border border-white/15 opacity-70" />
+        <div className="absolute -bottom-20 -right-16 h-[300px] w-[300px] rounded-full border border-white/15 opacity-60" />
         <div className="relative flex items-center gap-3">
-          <div className="grid h-11 w-11 place-items-center rounded-2xl bg-[#1d5143] text-white shadow-lg shadow-[#1d5143]/15">
+          <div className="grid h-11 w-11 place-items-center rounded-2xl border border-white/15 bg-white/10 text-white shadow-lg">
             <LockKeyhole size={21} />
           </div>
           <div>
             <p className="font-semibold tracking-wide">WORKFORCE</p>
-            <p className="text-xs text-[#748178]">Attendance management</p>
+            <p className="text-xs text-brand-light">Attendance management</p>
           </div>
         </div>
         <div className="relative max-w-xl">
-          <p className="mb-5 text-sm font-semibold uppercase tracking-[0.2em] text-[#377b5e]">
+          <p className="mb-5 text-sm font-semibold uppercase tracking-[0.2em] text-brand-light">
             Operations, in sync
           </p>
           <h1 className="text-5xl font-semibold leading-tight tracking-tight xl:text-6xl">
             A clearer view of your workforce.
           </h1>
-          <p className="mt-6 max-w-lg text-lg leading-8 text-[#68756b]">
+          <p className="mt-6 max-w-lg text-lg leading-8 text-white/75">
             Manage people, attendance and daily operations from one secure workspace.
           </p>
         </div>
-        <p className="relative text-sm text-[#89938b]">Employee Attendance &amp; Workforce Management</p>
+        <p className="relative text-sm text-white/60">Employee Attendance &amp; Workforce Management</p>
       </section>
 
-      <section className="flex items-center justify-center bg-[#fbfcfa] px-6 py-12 sm:px-10">
-        <div className="w-full max-w-md">
+      <section className="flex items-center justify-center px-6 py-8 sm:px-10 sm:py-12">
+        <div className="w-full max-w-md rounded-[28px] border border-white/70 bg-white p-7 shadow-[0_24px_70px_rgba(4,36,26,0.28)] sm:p-10">
           <div className="mb-10 flex items-center gap-3 lg:hidden">
-            <div className="grid h-10 w-10 place-items-center rounded-2xl bg-[#1d5143] text-white">
+            <div className="grid h-10 w-10 place-items-center rounded-2xl bg-brand-light text-brand-primary">
               <LockKeyhole size={20} />
             </div>
             <span className="font-semibold text-slate-900">WORKFORCE</span>
           </div>
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#377b5e]">Secure sign in</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-brand-accent-ink">Secure sign in</p>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900">Welcome back</h2>
           <p className="mt-2 text-slate-500">Sign in with your organization account to continue.</p>
 
@@ -95,7 +95,7 @@ export default function LoginPage() {
               </label>
               <input
                 autoComplete="username"
-                className="w-full rounded-xl border border-[#dfe5df] bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-[#78a88a] focus:ring-4 focus:ring-[#e7f2eb]"
+                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-brand-secondary focus:ring-4 focus:ring-blue-100"
                 id="email"
                 name="email"
                 onChange={(event) => setEmail(event.target.value)}
@@ -110,7 +110,7 @@ export default function LoginPage() {
               </label>
               <input
                 autoComplete="current-password"
-                className="w-full rounded-xl border border-[#dfe5df] bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-[#78a88a] focus:ring-4 focus:ring-[#e7f2eb]"
+                className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-brand-secondary focus:ring-4 focus:ring-blue-100"
                 id="password"
                 name="password"
                 onChange={(event) => setPassword(event.target.value)}
@@ -125,7 +125,7 @@ export default function LoginPage() {
               </p>
             )}
             <button
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1d5143] px-4 py-3.5 font-semibold text-white transition hover:bg-[#153f34] disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-primary px-4 py-3.5 font-semibold text-white transition hover:bg-brand-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
               disabled={submitting || status === "loading"}
               type="submit"
             >

@@ -1,0 +1,9 @@
+#! mysql-mysql-data-persistentVolumeClaim.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+    name: mysql-mysql-data
+    namespace: employee-attendance-system
+spec:
+    storageClassName: "hostpath" # see docker/desktop-storage-provisioner

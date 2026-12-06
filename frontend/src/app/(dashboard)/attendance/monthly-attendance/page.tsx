@@ -69,7 +69,7 @@ export default function MonthlyAttendancePage() {
                 {rows.map((row) => (
                   <tr key={row.employee.id}>
                     <td className="px-5 py-4"><p className="font-medium">{row.employee.fullName}</p><p className="text-xs text-slate-500">{row.employee.employeeCode} · {row.employee.department?.name ?? "Unassigned"}</p></td>
-                    <td className="px-5 py-4">{row.workingDays}</td><td className="px-5 py-4 text-emerald-700">{row.totals.present}</td><td className="px-5 py-4 text-red-700">{row.totals.absent}</td><td className="px-5 py-4">{row.totals.halfDay}</td><td className="px-5 py-4">{row.totals.late}</td><td className="px-5 py-4">{row.totals.leave}</td>
+                    <td className="px-5 py-4">{row.workingDays}</td><td className="px-5 py-4 attendance-value--present">{row.totals.present}</td><td className="px-5 py-4 attendance-value--absent">{row.totals.absent}</td><td className="px-5 py-4">{row.totals.halfDay}</td><td className="px-5 py-4 attendance-value--late">{row.totals.late}</td><td className="px-5 py-4 attendance-value--leave">{row.totals.leave}</td>
                     <td className="px-5 py-4">{Math.floor(row.totals.workedMinutes / 60)}h {row.totals.workedMinutes % 60}m</td><td className="px-5 py-4">{row.totals.overtimeMinutes}m</td>
                   </tr>
                 ))}

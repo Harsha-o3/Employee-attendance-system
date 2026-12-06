@@ -70,8 +70,8 @@ export default function WorkforceIntelligencePage() {
             <div className="mt-4 h-72">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={[...data.absenteeismTrends, { month: data.monthlyForecast.nextMonth, recordedShifts: 0, absent: 0, absenteeismRate: data.monthlyForecast.absenteeismRate }]}>
-                  <CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="month" tick={{ fontSize: 11 }} /><YAxis unit="%" /><Tooltip />
-                  <Line dataKey="absenteeismRate" name="Absenteeism %" stroke="#2563eb" strokeWidth={2} connectNulls />
+                  <CartesianGrid stroke="var(--hrms-border)" strokeDasharray="3 3" /><XAxis dataKey="month" tick={{ fill: "var(--hrms-muted)", fontSize: 11 }} /><YAxis unit="%" tick={{ fill: "var(--hrms-muted)" }} /><Tooltip />
+                  <Line dataKey="absenteeismRate" name="Absenteeism %" stroke="var(--hrms-primary)" strokeWidth={2} connectNulls />
                 </LineChart>
               </ResponsiveContainer>
             </div>
@@ -81,8 +81,8 @@ export default function WorkforceIntelligencePage() {
             <h2 className="font-semibold">Department absenteeism forecast</h2>
             <div className="mt-4 h-72">
               {data.departmentAnalysis.length ? <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={data.departmentAnalysis}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="department" tick={{ fontSize: 11 }} /><YAxis unit="%" /><Tooltip />
-                  <Bar dataKey="forecastAbsenteeismRate" name="Forecast absenteeism %" fill="#0f766e" radius={[4, 4, 0, 0]} />
+                <BarChart data={data.departmentAnalysis}><CartesianGrid stroke="var(--hrms-border)" strokeDasharray="3 3" /><XAxis dataKey="department" tick={{ fill: "var(--hrms-muted)", fontSize: 11 }} /><YAxis unit="%" tick={{ fill: "var(--hrms-muted)" }} /><Tooltip />
+                  <Bar dataKey="forecastAbsenteeismRate" name="Forecast absenteeism %" fill="var(--hrms-secondary)" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer> : <p className="grid h-full place-items-center text-sm text-slate-500">No department data available.</p>}
             </div>

@@ -56,7 +56,7 @@ export default function WorkingDaysPage() {
       )}
       <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
         <div className="mb-4 flex items-center justify-between"><h2 className="font-semibold">Calendar summary</h2><span className="rounded-full bg-blue-50 px-3 py-1 text-sm font-semibold text-blue-700">{workingDays} working days</span></div>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">{days.map((day) => <article className={`rounded-lg border p-3 ${day.dayType === "WORKING" ? "border-slate-200" : day.dayType === "HOLIDAY" ? "border-amber-200 bg-amber-50" : "border-slate-200 bg-slate-50"}`} key={day.date}><p className="text-xs text-slate-400">{day.date.slice(8)}</p><p className="mt-1 text-xs font-semibold">{day.dayType.replace("_", " ")}</p>{day.name && <p className="mt-1 truncate text-[10px] text-slate-500">{day.name}</p>}</article>)}</div>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">{days.map((day) => <article className={`rounded-lg border p-3 ${day.dayType === "WORKING" ? "border-slate-200" : day.dayType === "HOLIDAY" ? "border-purple-200 bg-purple-50 text-purple-800" : "border-slate-200 bg-slate-50"}`} key={day.date}><p className="text-xs text-slate-400">{day.date.slice(8)}</p><p className="mt-1 text-xs font-semibold">{day.dayType.replace("_", " ")}</p>{day.name && <p className="mt-1 truncate text-[10px] text-slate-500">{day.name}</p>}</article>)}</div>
       </section>
     </div>
   );

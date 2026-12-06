@@ -1,0 +1,21 @@
+#! mysql-expose.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Service
+metadata:
+    name: mysql
+    namespace: employee-attendance-system
+    labels:
+        com.docker.compose.project: employee-attendance-system
+        com.docker.compose.service: mysql
+spec:
+    selector:
+        com.docker.compose.project: employee-attendance-system
+        com.docker.compose.service: mysql
+    ports:
+        - name: mysql-3306
+          port: 3306
+          targetPort: mysql-3306
+        - name: mysql-33060
+          port: 33060
+          targetPort: mysql-33060

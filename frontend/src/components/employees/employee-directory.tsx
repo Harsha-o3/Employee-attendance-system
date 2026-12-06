@@ -10,6 +10,9 @@ import { formatCategory, formatGender, formatStatus } from "../../types/employee
 
 type Props = {
   category?: EmploymentCategory;
+  departmentId?: string;
+  status?: EmploymentStatus | "ALL";
+  gender?: Gender | "ALL";
   title?: string;
   description?: string;
 };
@@ -17,14 +20,21 @@ type Props = {
 const pageSize = 20;
 const selectClass = "rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-blue-600 focus:ring-4 focus:ring-blue-100";
 
-export function EmployeeDirectory({ category, title = "Employee directory", description = "Search and manage employee records." }: Props) {
+export function EmployeeDirectory({
+  category,
+  departmentId,
+  status: initialStatus = "ACTIVE",
+  gender: initialGender = "ALL",
+  title = "Employee directory",
+  description = "Search and manage employee records."
+}: Props) {
   const { hasPermission } = useAuth();
   const canManage = hasPermission("employees:manage");
   const [employees, setEmployees] = useState<Employee[]>([]);
   const [search, setSearch] = useState("");
   const [appliedSearch, setAppliedSearch] = useState("");
-  const [status, setStatus] = useState<EmploymentStatus | "ALL">("ACTIVE");
-  const [gender, setGender] = useState<Gender | "ALL">("ALL");
+  const [status, setStatus] = useState<EmploymentStatus | "ALL">(initialStatus);
+  const [gender, setGender] = useState<Gender | "ALL">(initialGender);
   const [page, setPage] = useState(1);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -36,6 +46,7 @@ export function EmployeeDirectory({ category, title = "Employee directory", desc
     const query = new URLSearchParams({ page: String(page), pageSize: String(pageSize) });
     if (appliedSearch) query.set("search", appliedSearch);
     if (category) query.set("category", category);
+    if (departmentId) query.set("departmentId", departmentId);
     if (status !== "ALL") query.set("status", status);
     if (gender !== "ALL") query.set("gender", gender);
     try {
@@ -47,7 +58,7 @@ export function EmployeeDirectory({ category, title = "Employee directory", desc
     } finally {
       setLoading(false);
     }
-  }, [appliedSearch, category, gender, page, status]);
+  }, [appliedSearch, category, departmentId, gender, page, status]);
 
   useEffect(() => {
     if (hasPermission("employees:read")) {
@@ -56,6 +67,12 @@ export function EmployeeDirectory({ category, title = "Employee directory", desc
       setLoading(false);
     }
   }, [hasPermission, loadEmployees]);
+
+  useEffect(() => {
+    setStatus(initialStatus);
+    setGender(initialGender);
+    setPage(1);
+  }, [initialGender, initialStatus]);
 
   function applySearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

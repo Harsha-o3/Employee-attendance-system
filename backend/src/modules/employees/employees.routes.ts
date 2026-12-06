@@ -86,6 +86,7 @@ router.get("/", requirePermission("employees:read"), async (request, response) =
     ...(query.category ? { employmentCategory: query.category } : {}),
     ...(query.status ? { employmentStatus: query.status } : {}),
     ...(query.gender ? { gender: query.gender } : {}),
+    ...(query.departmentId ? { departmentId: query.departmentId } : {}),
     ...(query.search
       ? {
           OR: [

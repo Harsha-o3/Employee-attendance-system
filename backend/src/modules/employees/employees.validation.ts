@@ -52,6 +52,7 @@ export const listQuerySchema = z.object({
   category: categorySchema.optional(),
   status: employmentStatusSchema.optional(),
   gender: genderSchema.optional(),
+  departmentId: z.string().trim().min(1).max(64).optional(),
   page: z.coerce.number().int().min(1).default(1),
   pageSize: z.coerce.number().int().min(1).max(100).default(20)
 });

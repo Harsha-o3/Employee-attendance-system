@@ -14,6 +14,17 @@ type DailyRow = {
 const statuses = ["PRESENT", "ABSENT", "HALF_DAY", "LATE", "ON_LEAVE", "HOLIDAY", "WEEK_OFF"];
 const today = () => new Date().toISOString().slice(0, 10);
 
+function statusColorClass(status: string): string {
+  switch (status) {
+    case "PRESENT": return "attendance-status--present";
+    case "ABSENT": return "attendance-status--absent";
+    case "LATE": return "attendance-status--late";
+    case "ON_LEAVE": return "attendance-status--leave";
+    case "HOLIDAY": return "attendance-status--holiday";
+    default: return "attendance-status--neutral";
+  }
+}
+
 export default function DailyAttendancePage() {
   const { hasPermission } = useAuth();
   const [date, setDate] = useState(today());
@@ -87,7 +98,7 @@ function DailyRowForm({ row, date, saving, onSave }: { row: DailyRow; date: stri
     <tr>
       <td className="px-5 py-4"><p className="font-medium">{row.employee.fullName}</p><p className="text-xs text-slate-500">{row.employee.employeeCode}</p></td>
       <td className="px-5 py-4">{row.shift ? <span className="rounded-full px-2.5 py-1 text-xs text-white" style={{ backgroundColor: row.shift.color }}>{row.shift.code} · {row.shift.startTime}-{row.shift.endTime}</span> : <span className="text-xs text-slate-400">Unassigned</span>}</td>
-      <td className="px-5 py-4"><select className="rounded-lg border border-slate-300 px-2 py-2 text-xs" value={status} onChange={(event) => setStatus(event.target.value)}>{statuses.map((item) => <option key={item} value={item}>{item.replace("_", " ")}</option>)}</select></td>
+      <td className="px-5 py-4"><select className={`rounded-lg border border-slate-300 px-2 py-2 text-xs ${statusColorClass(status)}`} value={status} onChange={(event) => setStatus(event.target.value)}>{statuses.map((item) => <option key={item} value={item}>{item.replace("_", " ")}</option>)}</select></td>
       <td className="px-5 py-4"><input aria-label={`Check in ${row.employee.fullName}`} className="rounded-lg border border-slate-300 px-2 py-2 text-xs" type="time" value={checkIn} onChange={(event) => setCheckIn(event.target.value)} /></td>
       <td className="px-5 py-4"><input aria-label={`Check out ${row.employee.fullName}`} className="rounded-lg border border-slate-300 px-2 py-2 text-xs" type="time" value={checkOut} onChange={(event) => setCheckOut(event.target.value)} /></td>
       <td className="px-5 py-4 text-xs text-slate-500">{row.attendance ? `${Math.floor(row.attendance.workedMinutes / 60)}h ${row.attendance.workedMinutes % 60}m` : "—"}{row.attendance?.lateMinutes ? ` · ${row.attendance.lateMinutes}m late` : ""}</td>

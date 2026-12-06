@@ -10,7 +10,7 @@ export default function ShiftConfigurationPage() {
   const { hasPermission } = useAuth();
   const canManage = hasPermission("shifts:manage");
   const [shifts, setShifts] = useState<Shift[]>([]);
-  const [form, setForm] = useState({ name: "", code: "", startTime: "09:00", endTime: "17:00", breakMinutes: 60, graceMinutes: 15, color: "#2563eb" });
+  const [form, setForm] = useState({ name: "", code: "", startTime: "09:00", endTime: "17:00", breakMinutes: 60, graceMinutes: 15, color: "#171717" });
   const [editing, setEditing] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -23,7 +23,7 @@ export default function ShiftConfigurationPage() {
     try {
       if (editing) await apiPatch<Shift>(`/api/shifts/${editing}`, form); else await apiPost<Shift>("/api/shifts", form);
       setNotice(editing ? "Shift updated." : "Shift created.");
-      setEditing(null); setForm({ name: "", code: "", startTime: "09:00", endTime: "17:00", breakMinutes: 60, graceMinutes: 15, color: "#2563eb" }); await load();
+      setEditing(null); setForm({ name: "", code: "", startTime: "09:00", endTime: "17:00", breakMinutes: 60, graceMinutes: 15, color: "#171717" }); await load();
     } catch (cause) { setError(cause instanceof ApiError ? cause.message : "Could not save shift."); }
   }
 

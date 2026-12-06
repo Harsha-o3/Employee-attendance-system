@@ -22,6 +22,7 @@ type UserRow = {
   roles: RoleOption[];
   employee?: Pick<EmployeeOption, "id" | "employeeCode" | "fullName"> | null;
 };
+type UserStatusFilter = "ALL" | "ACTIVE" | "INACTIVE";
 
 const initialForm = { fullName: "", email: "", password: "", roleIds: [] as string[], employeeId: null as string | null };
 
@@ -30,6 +31,7 @@ export default function UsersPage() {
   const canManageUsers = hasPermission("users:manage") && hasPermission("roles:manage");
   const canLinkEmployees = canManageUsers && hasPermission("employees:read");
   const [users, setUsers] = useState<UserRow[]>([]);
+  const [statusFilter, setStatusFilter] = useState<UserStatusFilter>("ALL");
   const [roles, setRoles] = useState<RoleOption[]>([]);
   const [employees, setEmployees] = useState<EmployeeOption[]>([]);
   const [form, setForm] = useState(initialForm);
@@ -70,6 +72,15 @@ export default function UsersPage() {
       setLoading(false);
     }
   }, [hasPermission, loadUsers]);
+
+  useEffect(() => {
+    const requestedStatus = new URLSearchParams(window.location.search).get("status");
+    if (requestedStatus === "ACTIVE" || requestedStatus === "INACTIVE") {
+      setStatusFilter(requestedStatus);
+    }
+  }, []);
+
+  const visibleUsers = statusFilter === "ALL" ? users : users.filter((user) => user.status === statusFilter);
 
   function toggleRole(roleId: string, selected: string[], setter: (next: string[]) => void) {
     setter(selected.includes(roleId) ? selected.filter((id) => id !== roleId) : [...selected, roleId]);
@@ -244,14 +255,32 @@ export default function UsersPage() {
             <span className="grid h-9 w-9 place-items-center rounded-lg bg-slate-100 text-slate-600"><Users size={18} /></span>
             <div>
               <h2 className="font-semibold text-slate-900">Accounts</h2>
-              <p className="text-xs text-slate-500">{users.length} total</p>
+              <p className="text-xs text-slate-500">{visibleUsers.length} {statusFilter === "ALL" ? "total" : statusFilter.toLowerCase()} accounts</p>
             </div>
           </div>
-          <KeyRound className="text-slate-400" size={18} />
+          <div className="flex items-center gap-3">
+            <label className="sr-only" htmlFor="account-status-filter">Filter accounts by status</label>
+            <select
+              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-light"
+              id="account-status-filter"
+              onChange={(event) => {
+                const nextStatus = event.target.value;
+                if (nextStatus === "ALL" || nextStatus === "ACTIVE" || nextStatus === "INACTIVE") {
+                  setStatusFilter(nextStatus);
+                }
+              }}
+              value={statusFilter}
+            >
+              <option value="ALL">All accounts</option>
+              <option value="ACTIVE">Active accounts</option>
+              <option value="INACTIVE">Inactive accounts</option>
+            </select>
+            <KeyRound className="text-slate-400" size={18} />
+          </div>
         </div>
         {loading ? (
           <div className="h-52 animate-pulse bg-slate-50" />
-        ) : users.length ? (
+        ) : visibleUsers.length ? (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] text-left text-sm">
               <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
@@ -264,7 +293,7 @@ export default function UsersPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {users.map((account) => (
+                {visibleUsers.map((account) => (
                   <Fragment key={account.id}>
                     <tr>
                       <td className="px-5 py-4">

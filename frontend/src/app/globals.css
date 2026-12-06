@@ -1,24 +1,119 @@
 @import "tailwindcss";
 
-@theme {
-  --color-blue-50: #eff5f0;
-  --color-blue-100: #e5f0e8;
-  --color-blue-200: #cedfd3;
-  --color-blue-300: #a9c8b1;
-  --color-blue-400: #7eae8d;
-  --color-blue-500: #548d69;
-  --color-blue-600: #377b5e;
-  --color-blue-700: #1d5143;
-  --color-blue-800: #153f34;
-  --color-blue-900: #103228;
-  --color-blue-950: #092119;
-}
-
 :root {
   color-scheme: light;
-  background: #f1f2ef;
-  color: #252b27;
+  --hrms-primary: #171717;
+  --hrms-primary-hover: #303030;
+  --hrms-secondary: #a66bff;
+  --hrms-accent-ink: #7137c9;
+  --hrms-background: #fffef4;
+  --hrms-card: #ffffff;
+  --hrms-text: #171717;
+  --hrms-muted: #6f6b73;
+  --hrms-border: #ebe7d8;
+  --hrms-lemon: #fff21a;
+  --hrms-lemon-soft: #fff9a6;
+  --hrms-purple-soft: #f3eaff;
+  --hrms-purple-deep: #6532af;
+  --hrms-green-50: #fffde0;
+  --hrms-green-100: #fff9a6;
+  --hrms-green-200: #f4eb70;
+  --hrms-green-300: #dfd122;
+  --hrms-green-400: #b8a800;
+  --hrms-green-500: #988b00;
+  --hrms-green-600: #6f6500;
+  --hrms-green-700: #171717;
+  --hrms-green-800: #303030;
+  --hrms-green-900: #171717;
+  --hrms-green-950: #101010;
+  --hrms-status-present: #176b52;
+  --hrms-status-absent: #b42318;
+  --hrms-status-absent-bg: #fde8e7;
+  --hrms-status-late: #b45309;
+  --hrms-status-late-bg: #fff1dc;
+  --hrms-status-leave: #2563a6;
+  --hrms-status-leave-bg: #e8f1fc;
+  --hrms-status-holiday: #7040a0;
+  --hrms-status-holiday-bg: #f0eafa;
+  --hrms-status-holiday-border: #ded0f1;
+  --hrms-status-week-off: #6f6b73;
+  --hrms-brand-deep: #171717;
+  background: var(--hrms-background);
+  color: var(--hrms-text);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@theme {
+  --color-brand-primary: var(--hrms-primary);
+  --color-brand-primary-hover: var(--hrms-primary-hover);
+  --color-brand-secondary: var(--hrms-secondary);
+  --color-brand-accent-ink: var(--hrms-accent-ink);
+  --color-brand-accent-deep: var(--hrms-purple-deep);
+  --color-brand-light: var(--hrms-lemon);
+  --color-brand-deep: var(--hrms-brand-deep);
+
+  --color-blue-50: var(--hrms-purple-soft);
+  --color-blue-100: #eee0ff;
+  --color-blue-200: #dcc2ff;
+  --color-blue-300: #c69eff;
+  --color-blue-400: #b57fff;
+  --color-blue-500: var(--hrms-secondary);
+  --color-blue-600: var(--hrms-accent-ink);
+  --color-blue-700: var(--hrms-primary);
+  --color-blue-800: #303030;
+  --color-blue-900: #171717;
+  --color-blue-950: #101010;
+
+  --color-slate-50: var(--hrms-background);
+  --color-slate-100: #f7f5e9;
+  --color-slate-200: var(--hrms-border);
+  --color-slate-300: #d7d2c2;
+  --color-slate-400: #a39da4;
+  --color-slate-500: var(--hrms-muted);
+  --color-slate-600: #57535b;
+  --color-slate-700: #3b383e;
+  --color-slate-800: #282629;
+  --color-slate-900: var(--hrms-text);
+  --color-slate-950: #101010;
+
+  --color-gray-50: var(--hrms-background);
+  --color-gray-100: #f7f5e9;
+  --color-gray-200: var(--hrms-border);
+  --color-gray-300: #d7d2c2;
+  --color-gray-400: #a39da4;
+  --color-gray-500: var(--hrms-muted);
+  --color-gray-600: #57535b;
+  --color-gray-700: #3b383e;
+  --color-gray-800: #282629;
+  --color-gray-900: var(--hrms-text);
+
+  --color-emerald-50: var(--hrms-green-50);
+  --color-emerald-100: var(--hrms-green-100);
+  --color-emerald-200: var(--hrms-green-200);
+  --color-emerald-300: var(--hrms-green-300);
+  --color-emerald-400: var(--hrms-green-400);
+  --color-emerald-500: var(--hrms-green-500);
+  --color-emerald-600: var(--hrms-green-600);
+  --color-emerald-700: var(--hrms-green-700);
+  --color-emerald-800: var(--hrms-green-800);
+  --color-emerald-900: var(--hrms-green-900);
+  --color-emerald-950: var(--hrms-green-950);
+
+  --color-green-50: var(--hrms-green-50);
+  --color-green-100: var(--hrms-green-100);
+  --color-green-200: var(--hrms-green-200);
+  --color-green-300: var(--hrms-green-300);
+  --color-green-400: var(--hrms-green-400);
+  --color-green-500: var(--hrms-green-500);
+  --color-green-600: var(--hrms-green-600);
+  --color-green-700: var(--hrms-green-700);
+  --color-green-800: var(--hrms-green-800);
+  --color-green-900: var(--hrms-green-900);
+  --color-green-950: var(--hrms-green-950);
+
+  --color-purple-50: var(--hrms-purple-soft);
+  --color-purple-200: #dcc2ff;
+  --color-purple-800: var(--hrms-accent-ink);
 }
 
 * {
@@ -33,14 +128,140 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: #f1f2ef;
+  background: var(--hrms-background);
+  color: var(--hrms-text);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
+.app-canvas {
+  background-color: var(--hrms-background);
+  background-image:
+    radial-gradient(ellipse at 8% 4%, rgb(255 242 26 / 14%), transparent 34%),
+    radial-gradient(ellipse at 96% 18%, rgb(166 107 255 / 12%), transparent 32%),
+    radial-gradient(ellipse at 72% 96%, rgb(255 249 166 / 32%), transparent 38%),
+    linear-gradient(135deg, #fffef9 0%, var(--hrms-background) 55%, #f8f3ff 100%);
+  background-attachment: fixed;
+}
+
+.app-login-background {
+  background-color: var(--hrms-brand-deep);
+  background-image:
+    radial-gradient(ellipse at 12% 8%, rgb(255 242 26 / 18%), transparent 42%),
+    radial-gradient(ellipse at 88% 92%, rgb(166 107 255 / 32%), transparent 44%),
+    linear-gradient(135deg, #101010 0%, var(--hrms-brand-deep) 54%, #30233f 100%);
+}
+
+input,
+select,
+textarea {
+  border-color: var(--hrms-border);
+  color: var(--hrms-text);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--hrms-muted);
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  border-color: var(--hrms-secondary);
+  outline: 0;
+  box-shadow: 0 0 0 3px rgb(166 107 255 / 22%);
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--hrms-secondary);
+  outline-offset: 2px;
+}
+
+button.bg-blue-700,
+a.bg-blue-700,
+button.bg-brand-primary,
+a.bg-brand-primary,
+button.bg-slate-900,
+a.bg-slate-900 {
+  transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+button.bg-slate-900,
+a.bg-slate-900 {
+  background-color: var(--hrms-primary);
+}
+
+button.bg-blue-700:not(:disabled):hover,
+a.bg-blue-700:hover,
+button.bg-brand-primary:not(:disabled):hover,
+a.bg-brand-primary:hover,
+button.bg-slate-900:not(:disabled):hover,
+a.bg-slate-900:hover {
+  background-color: var(--hrms-primary-hover);
+  box-shadow: 0 0 0 2px var(--hrms-lemon), 0 5px 16px rgb(166 107 255 / 20%);
+}
+
+.attendance-status {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+}
+
+.attendance-status--present {
+  background: #dce9e2;
+  color: var(--hrms-status-present);
+}
+
+.attendance-status--absent {
+  background: var(--hrms-status-absent-bg);
+  color: var(--hrms-status-absent);
+}
+
+.attendance-status--late {
+  background: var(--hrms-status-late-bg);
+  color: var(--hrms-status-late);
+}
+
+.attendance-status--leave {
+  background: var(--hrms-status-leave-bg);
+  color: var(--hrms-status-leave);
+}
+
+.attendance-status--holiday {
+  background: var(--hrms-status-holiday-bg);
+  color: var(--hrms-status-holiday);
+}
+
+.attendance-status--neutral {
+  background: var(--color-slate-100);
+  color: var(--hrms-status-week-off);
+}
+
+.attendance-value--present {
+  color: var(--hrms-status-present);
+}
+
+.attendance-value--absent {
+  color: var(--hrms-status-absent);
+}
+
+.attendance-value--late {
+  color: var(--hrms-status-late);
+}
+
+.attendance-value--leave {
+  color: var(--hrms-status-leave);
+}
+
 ::selection {
-  background: #dcebe0;
-  color: #1d5143;
+  background: var(--hrms-lemon);
+  color: var(--hrms-primary);
 }
 
 .scrollbar-hide {
@@ -52,7 +273,7 @@ body {
 }
 
 .sidebar-nav-scroll {
-  scrollbar-color: #cbd5d0 transparent;
+  scrollbar-color: #cbd7d0 transparent;
   scrollbar-width: thin;
 }
 
@@ -63,7 +284,11 @@ body {
 
 .sidebar-nav-scroll::-webkit-scrollbar-thumb {
   border-radius: 999px;
-  background: #cbd5d0;
+  background: #d7d2c2;
+}
+
+.sidebar-nav-scroll a[aria-current="page"] {
+  box-shadow: inset 3px 0 var(--hrms-lemon), 0 5px 12px rgb(23 23 23 / 18%);
 }
 
 @media (max-width: 1023px) {

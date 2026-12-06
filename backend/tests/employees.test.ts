@@ -1,6 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { createEmployeeSchema, updateStatusSchema } from "../src/modules/employees/employees.validation";
+import { createEmployeeSchema, listQuerySchema, updateStatusSchema } from "../src/modules/employees/employees.validation";
+
+test("employee directory accepts a department filter", () => {
+  const parsed = listQuerySchema.safeParse({ departmentId: "department-123" });
+  assert.equal(parsed.success, true);
+  if (parsed.success) assert.equal(parsed.data.departmentId, "department-123");
+
+  assert.equal(listQuerySchema.safeParse({ departmentId: "" }).success, false);
+});
 
 test("employee joining dates must be real ISO calendar dates", () => {
   const valid = createEmployeeSchema.safeParse({
