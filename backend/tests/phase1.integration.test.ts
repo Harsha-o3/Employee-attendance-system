@@ -184,6 +184,22 @@ test("Phase 1: live database operations, permissions, modules, and concurrent us
       }
     });
     tempIds.otherEmployeeId = otherEmployee.id;
+    const publicQrLookup = await request(`/api/employees/qr-public?code=P1-${suffix}`);
+    const publicQrEmployee = requireData(publicQrLookup) as Record<string, unknown>;
+    assert.equal(publicQrLookup.response.status, 200);
+    assert.equal(publicQrLookup.response.headers.get("cache-control"), "no-store");
+    assert.deepEqual(Object.keys(publicQrEmployee).sort(), ["department", "employeeCode", "fullName"]);
+    assert.equal(publicQrEmployee.employeeCode, `P1-${suffix}`);
+    assert.equal((await request(`/api/employees/qr-public?code=missing-${suffix}`)).response.status, 404);
+    assert.equal((await request(`/api/employees/qr-attendance?code=P1-${suffix}&month=2026-12`)).response.status, 401);
+    const qrAttendance = await request(`/api/employees/qr-attendance?code=P1-${suffix}&month=2026-12`, { cookie: adminCookie });
+    const employeeQrAttendance = requireData(qrAttendance) as { employee: { employeeCode: string }; month: string; records: unknown[] };
+    assert.equal(qrAttendance.response.status, 200);
+    assert.equal(employeeQrAttendance.employee.employeeCode, `P1-${suffix}`);
+    assert.equal(employeeQrAttendance.month, "2026-12");
+    assert.deepEqual(employeeQrAttendance.records, []);
+    assert.equal((await request(`/api/employees/qr-attendance?code=P1-${suffix}&month=2026-99`, { cookie: adminCookie })).response.status, 400);
+    assert.equal((await request(`/api/employees/qr-attendance?code=P1-${suffix}&month=2026-12`, { cookie: employeeCookie })).response.status, 403);
     const otherEmployeeNotification = await prisma.automationNotification.create({
       data: {
         type: "PHASE1_SCOPE_TEST",

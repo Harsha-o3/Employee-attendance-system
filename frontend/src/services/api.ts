@@ -1,4 +1,8 @@
-const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
+const configuredApiUrl = process.env.NEXT_PUBLIC_API_URL;
+const configuredApi = configuredApiUrl ? new URL(configuredApiUrl) : null;
+const isLoopbackApi = configuredApi !== null &&
+  ["localhost", "127.0.0.1", "[::1]"].includes(configuredApi.hostname);
+const apiBaseUrl = configuredApi && !isLoopbackApi ? configuredApi.origin : "";
 
 type ApiEnvelope<T> = { data: T };
 type ApiErrorPayload = { error?: { code?: string; message?: string } };

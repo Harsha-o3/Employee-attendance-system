@@ -233,9 +233,9 @@ npm install
 docker compose up -d mysql
 ```
 
-The local MySQL port is bound to `127.0.0.1:3307` (container port `3306`) because the host's
-MySQL service may already use port `3306`. The database data is stored in the `mysql_data`
-Docker volume.
+The local MySQL port is bound to `127.0.0.1:3308` (container port `3306`) to avoid collisions
+with MySQL services and Docker Desktop Kubernetes load balancers. The database data is stored
+in the `mysql_data` Docker volume.
 
 ### 3. Generate the data client, apply migrations, and seed access control
 
@@ -308,12 +308,13 @@ kubectl apply -k bridge/overlays/desktop
 kubectl get pods,services,persistentvolumeclaims -n employee-attendance-system
 ```
 
-The desktop overlay exposes `mysql-published` as a `LoadBalancer` on port `3307`. The local
-Docker Compose service also publishes port `3307`, so do not run both MySQL deployments at
-the same time. The Kubernetes PVC is separate from the Compose `mysql_data` volume; deleting
-the claim can delete its database data. Back up data before removing or replacing it. Kubernetes
-Secrets are not encrypted merely because their values are base64-encoded; restrict RBAC access
-and configure encryption at rest for any non-disposable cluster.
+The desktop overlay exposes `mysql-published` as a `LoadBalancer` on port `3307`; the local
+Docker Compose service publishes port `3308`. They use separate data stores, so set the backend
+`DATABASE_URL` to the deployment you intend to use. The Kubernetes PVC is separate from the
+Compose `mysql_data` volume; deleting the claim can delete its database data. Back up data before
+removing or replacing it. Kubernetes Secrets are not encrypted merely because their values are
+base64-encoded; restrict RBAC access and configure encryption at rest for any non-disposable
+cluster.
 
 ## Environment configuration
 
@@ -465,9 +466,16 @@ Employees can view their own attendance and shifts, submit/cancel their own pend
 requests, review leave balances and notifications, and view/export an individual payroll-ready
 estimate when available.
 
-QR codes encode the employee code only. Lookup requires sign-in and `employees:qr:read`, and
-returns a minimal employee identity. Audit entries capture actor, method, sanitized resource
-path, and HTTP status; request bodies, passwords, tokens, and query-string values are excluded.
+QR codes link to a public page that returns only employee code, name, and department; they are
+not proof of identity. Signed-in administrators with `attendance:read` can view the scanned
+employee's monthly attendance; other employees must sign in to their linked account to view their
+own attendance and self-service data. To scan without internet, keep the app server running and
+connect the phone to the same local network. Generate the QR while using a LAN address or
+hostname reachable from the phone, and set backend `CORS_ORIGIN` to that frontend address. The
+same-origin API proxy is used when `NEXT_PUBLIC_API_URL` is blank or points to localhost; a
+`localhost` QR link is local to the computer that created it. The QR cannot provide updated data
+when the server cannot be reached. Audit entries capture actor, method, sanitized resource path,
+and HTTP status; request bodies, passwords, tokens, and query-string values are excluded.
 
 ## Recruitment workbook import
 

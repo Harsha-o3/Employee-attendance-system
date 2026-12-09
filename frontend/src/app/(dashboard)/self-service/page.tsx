@@ -1,7 +1,9 @@
 "use client";
 
 import { CalendarDays, Download, Send, UserRound } from "lucide-react";
+import Link from "next/link";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useAuth } from "../../../context/auth-context";
 import { ApiError, apiDownload, apiGet, apiPatch, apiPost } from "../../../services/api";
 
 type AttendanceRecord = {
@@ -59,6 +61,7 @@ function currency(value: number | null | undefined): string {
 }
 
 export default function SelfServicePage() {
+  const { hasPermission } = useAuth();
   const [month, setMonth] = useState(currentMonth);
   const [attendance, setAttendance] = useState<AttendanceData | null>(null);
   const [shifts, setShifts] = useState<ShiftData | null>(null);
@@ -68,11 +71,13 @@ export default function SelfServicePage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [unlinkedAccount, setUnlinkedAccount] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
 
   const loadData = useCallback(async () => {
     setLoading(true);
     setError(null);
+    setUnlinkedAccount(false);
     try {
       const monthQuery = `?month=${encodeURIComponent(month)}`;
       const [attendanceData, shiftData, leaveData, payrollData] = await Promise.all([
@@ -86,11 +91,18 @@ export default function SelfServicePage() {
       setLeave(leaveData);
       setPayroll(payrollData);
     } catch (cause) {
-      setError(cause instanceof ApiError ? cause.message : "Could not load your employee records.");
+      if (cause instanceof ApiError && cause.code === "EMPLOYEE_ACCOUNT_NOT_LINKED") {
+        setUnlinkedAccount(true);
+        setError(hasPermission("attendance:read")
+          ? "This workspace is for a linked employee account. Your administrator account is not linked to an employee."
+          : cause.message);
+      } else {
+        setError(cause instanceof ApiError ? cause.message : "Could not load your employee records.");
+      }
     } finally {
       setLoading(false);
     }
-  }, [month]);
+  }, [hasPermission, month]);
 
   useEffect(() => {
     void loadData();
@@ -149,7 +161,18 @@ export default function SelfServicePage() {
           <input className="mt-1 block rounded-lg border border-slate-300 bg-white px-3 py-2" onChange={(event) => setMonth(event.target.value)} type="month" value={month} />
         </label>
       </header>
-      {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
+      {error && (
+        <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <p>{error}</p>
+          {unlinkedAccount && hasPermission("attendance:read") && (
+            <p className="mt-2">
+              To review organization attendance, open{" "}
+              <Link className="font-semibold underline" href="/attendance/monthly-attendance">Monthly attendance</Link>
+              {" "}or scan an employee QR code while signed in.
+            </p>
+          )}
+        </div>
+      )}
       {notice && <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">{notice}</p>}
 
       <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">

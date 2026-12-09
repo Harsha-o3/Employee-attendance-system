@@ -3,6 +3,7 @@ import { PrismaClient } from "../generated/prisma/client";
 import { env } from "./environment";
 
 const databaseUrl = new URL(env.databaseUrl);
+const isLoopbackDatabase = ["localhost", "127.0.0.1", "::1", "[::1]"].includes(databaseUrl.hostname.toLowerCase());
 
 const adapter = new PrismaMariaDb({
   host: databaseUrl.hostname,
@@ -10,7 +11,8 @@ const adapter = new PrismaMariaDb({
   user: decodeURIComponent(databaseUrl.username),
   password: decodeURIComponent(databaseUrl.password),
   database: decodeURIComponent(databaseUrl.pathname.slice(1)),
-  connectionLimit: 5
+  connectionLimit: 5,
+  allowPublicKeyRetrieval: env.nodeEnv !== "production" && isLoopbackDatabase
 });
 
 export const prisma = new PrismaClient({

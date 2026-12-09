@@ -46,12 +46,19 @@ to `REFRESH_TOKEN_TTL_DAYS`, and are stored only as SHA-256 digests.
 | `GET` | `/employees/departments` | `employees:read` | List departments available for employee assignment. |
 | `GET` | `/employees/exit-history` | `employees:read` | Search paginated employee exit events. |
 | `GET` | `/employees/:employeeId` | `employees:read` | Retrieve an employee profile and their exit history. |
+| `GET` | `/employees/qr-public?code=...` | Public, rate-limited | Return only employee code, name and department for a scanned QR code. |
+| `GET` | `/employees/qr-attendance?code=...&month=YYYY-MM` | `attendance:read` | Return one employee's attendance records and totals for a selected month. |
 | `PATCH` | `/employees/:employeeId` | `employees:manage` | Update employee details, contact fields, department, gender or category. |
 | `PATCH` | `/employees/:employeeId/status` | `employees:manage` | Update employment status; an exit date and reason are required to record an exit. |
-| `GET` | `/employees/qr-lookup?code=...` | `employees:qr:read` | Return a minimal identity for the employee code encoded in a QR code. |
+| `GET` | `/employees/qr-lookup?code=...` | `employees:qr:read` | Return a minimal identity for authorized application use. |
 
 Employees are retained when inactive or exited. Each transition to `EXITED` creates an
 `employee_exit_history` record; reactivating an employee does not remove prior exit events.
+Attendance and other personal records remain behind authenticated self-service endpoints. A
+QR URL can work without internet only when the app server is running and reachable on the same
+local network. For local-network use, the frontend should use its same-origin API proxy
+(`NEXT_PUBLIC_API_URL` blank or localhost), and backend `CORS_ORIGIN` must match the LAN frontend
+origin.
 List endpoints accept `page` and `pageSize` (maximum 100) and return `{ "data": { "items": [], "meta": { "page", "pageSize", "total" } } }`.
 
 ## Recruitment
